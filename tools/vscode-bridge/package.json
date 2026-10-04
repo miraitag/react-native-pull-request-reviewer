@@ -1,0 +1,42 @@
+{
+  "name": "rn-reviewer-bridge",
+  "displayName": "Revisor RN · Puente Copilot",
+  "description": "Expone GitHub Copilot (API vscode.lm) en 127.0.0.1 para que el Revisor RN local confirme hallazgos y redacte sugerencias, sin API keys.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "rnReviewerBridge.start", "title": "Revisor RN: iniciar puente Copilot" },
+      { "command": "rnReviewerBridge.stop", "title": "Revisor RN: detener puente Copilot" },
+      { "command": "rnReviewerBridge.status", "title": "Revisor RN: estado del puente" }
+    ],
+    "configuration": {
+      "title": "Revisor RN · Puente Copilot",
+      "properties": {
+        "rnReviewerBridge.port": { "type": "number", "default": 4318, "description": "Puerto local (sólo 127.0.0.1)." },
+        "rnReviewerBridge.token": { "type": "string", "default": "", "description": "Secreto compartido con COPILOT_BRIDGE_TOKEN del Revisor RN. Obligatorio." },
+        "rnReviewerBridge.modelFamily": { "type": "string", "default": "", "description": "Familia de modelo de Copilot (ej. gpt-4o, claude-sonnet-4). Vacío = el primero disponible." },
+        "rnReviewerBridge.autoStart": { "type": "boolean", "default": true, "description": "Iniciar el puente al abrir VS Code." }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "package": "tsc -p tsconfig.json && vsce package --no-dependencies --allow-missing-repository --skip-license -o rn-reviewer-bridge.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.2.1",
+    "typescript": "^5.7.3"
+  }
+}

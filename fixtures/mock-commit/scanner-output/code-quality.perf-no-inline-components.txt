@@ -1,0 +1,2 @@
+rule perf-no-inline-components (CRITICAL) — 1 candidate hits
+src/private/presentation/screens/recovery/recovery.screen.tsx:15  [component declared inside another component] const Footer = () => (

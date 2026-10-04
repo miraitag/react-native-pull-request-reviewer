@@ -1,0 +1,10 @@
+{
+  "name": "@scotia/user-recovery",
+  "version": "1.4.0",
+  "scripts": { "typecheck": "tsc --noEmit", "lint": "eslint ." },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-native": "0.76.5",
+    "@react-navigation/native-stack": "^6.11.0"
+  }
+}

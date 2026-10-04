@@ -1,0 +1,14 @@
+CODE-QUALITY SCAN | scope: full | files: 12 | profile: feature-library · RN 0.76.5 · feature-library
+IMPACT   HITS CATEGORY                RULE                                    FIRST HIT
+CRITICAL 1    Lists                   lists-flatlist-optimized                src/private/presentation/screens/recovery/components/attempts-list/attempts-list.component.tsx:7
+CRITICAL 1    Performance             perf-no-inline-components               src/private/presentation/screens/recovery/recovery.screen.tsx:15
+HIGH     3    Conventions             conv-pnpm                               .npmrc:1
+HIGH     2    Conventions             conv-design-tokens                      package.json:1
+HIGH     1    State and Hooks         state-useeffect-cleanup                 src/private/presentation/screens/recovery/recovery.view-model.ts:14  (heuristic)
+HIGH     1    Styles                  styles-stylesheet-create                src/private/presentation/screens/recovery/recovery.screen.tsx:26
+HIGH     1    Navigation              nav-stack-navigator                     src/private/presentation/screens/recovery/recovery.view-model.ts:9
+HIGH     1    Conventions             conv-dev-logging                        src/private/presentation/screens/recovery/recovery.view-model.ts:20
+MEDIUM   3    TypeScript              ts-alphabetical-properties              src/private/presentation/screens/recovery/components/attempts-list/attempts-list.props.ts:2
+MEDIUM   1    APIs and Data           api-async-error-handling                src/private/presentation/screens/recovery/recovery.view-model.ts:19  (heuristic)
+clean: 30 | n/a: 10 (api-native-permissions, api-community-module, api-yup-schema, api-rhf-controller, api-rhf-yup-resolver, api-usefieldarray, api-form-submit-viewmodel, api-dynamic-schema-builder, conv-theme-provider, conv-native-manifest) | baseline-suppressed: 0
+manual-only (judgment, not grep-able): components-children-composition, state-usecallback-usememo, state-custom-hook, perf-react-memo

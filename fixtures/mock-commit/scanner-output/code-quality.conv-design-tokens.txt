@@ -1,0 +1,3 @@
+rule conv-design-tokens (HIGH) — 2 candidate hits
+package.json:1  [canvas-core missing: colors must come from canvasTheme] canvas-core
+src/private/presentation/screens/recovery/recovery.screen.tsx:26  [hardcoded color → canvasTheme (theme hook), else values/colors.ts] <Text style={{ color: '#EC111A', marginTop: 8 }}>{seconds}s</Text>

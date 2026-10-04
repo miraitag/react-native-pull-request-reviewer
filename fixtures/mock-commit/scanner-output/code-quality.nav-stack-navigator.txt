@@ -1,0 +1,2 @@
+rule nav-stack-navigator (HIGH) — 1 candidate hits
+src/private/presentation/screens/recovery/recovery.view-model.ts:9  [untyped navigation] const navigation = useNavigation();

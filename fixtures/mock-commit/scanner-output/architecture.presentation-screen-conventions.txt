@@ -1,0 +1,3 @@
+rule presentation-screen-conventions (CRITICAL) — 2 candidate hits
+src/private/presentation/screens/recovery/recovery.screen.tsx:3  [screen uses domain/data model] import type { RecoverySessionDomainModel } from '../../../domain/model/recovery-session.domain-model';
+src/private/presentation/screens/recovery/recovery.screen.tsx:8  [screen uses domain/data model] session?: RecoverySessionDomainModel;

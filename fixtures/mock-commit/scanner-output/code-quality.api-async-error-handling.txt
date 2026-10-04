@@ -1,0 +1,2 @@
+rule api-async-error-handling (MEDIUM) — 1 candidate hits (heuristic: confirm each one)
+src/private/presentation/screens/recovery/recovery.view-model.ts:19  [await drives UI/navigation without try/catch] const submitOtp = useCallback(async (otp: string) => {

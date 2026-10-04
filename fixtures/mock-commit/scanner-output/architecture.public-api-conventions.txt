@@ -1,0 +1,2 @@
+rule public-api-conventions (CRITICAL) — 1 candidate hits
+src/public/index.ts:1  [public barrel exports internals] export { RecoveryNavigator } from '../private/presentation/navigation/recovery.navigator';

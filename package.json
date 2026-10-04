@@ -1,0 +1,25 @@
+{
+  "name": "rn-pr-reviewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Revisor local de commits de Bitbucket contra las skills de arquitectura y calidad de Scotia Móvil MX (React Native).",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @rnr/server --filter @rnr/web dev",
+    "dev:server": "pnpm --filter @rnr/server dev",
+    "dev:web": "pnpm --filter @rnr/web dev",
+    "start": "pnpm --filter @rnr/web build && pnpm --filter @rnr/server start",
+    "build": "pnpm --filter @rnr/web build",
+    "typecheck": "pnpm -r typecheck",
+    "bridge:package": "pnpm --filter rn-reviewer-bridge package"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

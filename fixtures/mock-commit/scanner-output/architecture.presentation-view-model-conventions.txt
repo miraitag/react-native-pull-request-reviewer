@@ -1,0 +1,4 @@
+rule presentation-view-model-conventions (CRITICAL) — 3 candidate hits (heuristic: confirm each one)
+src/private/presentation/screens/recovery/recovery.view-model.ts:26  [gateway result stored without toUiModel] ...prev, isLoading: false, session: result.value,
+src/private/presentation/screens/recovery/model/recovery.ui-state.ts:1  [domain model in UiState] import type { RecoverySessionDomainModel } from '../../../../domain/model/recovery-session.domain-model';
+src/private/presentation/screens/recovery/model/recovery.ui-state.ts:4  [domain model in UiState] session: RecoverySessionDomainModel | null;

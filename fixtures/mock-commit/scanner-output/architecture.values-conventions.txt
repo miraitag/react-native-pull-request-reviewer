@@ -1,0 +1,2 @@
+rule values-conventions (MEDIUM) — 1 candidate hits (heuristic: confirm each one)
+src/private/presentation/screens/recovery/recovery.screen.tsx:17  [screen text literal in JSX (values/strings)] <Text>Reenviar código</Text>

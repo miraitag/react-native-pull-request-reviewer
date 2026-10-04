@@ -1,0 +1,2 @@
+rule conv-ts-file-suffixes (MEDIUM) — 1 candidate hits
+src/private/presentation/screens/recovery/types.ts:1  [generic file name without suffix] types.ts

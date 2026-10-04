@@ -1,0 +1,9 @@
+ARCHITECTURE SCAN | scope: full | files: 12 | profile: feature-library · RN 0.76.5 · feature-library
+IMPACT   HITS CATEGORY                RULE                                    FIRST HIT
+CRITICAL 3    Presentation            presentation-view-model-conventions     src/private/presentation/screens/recovery/recovery.view-model.ts:26  (heuristic)
+CRITICAL 2    Presentation            presentation-screen-conventions         src/private/presentation/screens/recovery/recovery.screen.tsx:3
+CRITICAL 1    Public                  public-api-conventions                  src/public/index.ts:1
+HIGH     2    Data                    data-gateway-impl-conventions           src/private/data/gateway/recovery.gateway.impl.ts:10
+MEDIUM   1    Names                   conv-ts-file-suffixes                   src/private/presentation/screens/recovery/types.ts:1
+MEDIUM   1    Presentation structure  values-conventions                      src/private/presentation/screens/recovery/recovery.screen.tsx:17  (heuristic)
+clean: 15 | n/a: 3 (schemas-conventions, forms-conventions, forms-dynamic-conventions) | baseline-suppressed: 0

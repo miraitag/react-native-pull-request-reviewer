@@ -1,0 +1,2 @@
+rule conv-dev-logging (HIGH) — 1 candidate hits
+src/private/presentation/screens/recovery/recovery.view-model.ts:20  [console.* without __DEV__ guard] console.log('submit otp', otp);

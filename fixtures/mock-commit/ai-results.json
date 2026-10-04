@@ -1,0 +1,78 @@
+{
+  "_comment": "Respuestas de ejemplo con el mismo formato que devuelve Copilot (puente o handoff). Se usan sólo con USE_MOCK=true y AI_MODE distinto de deterministic. La clave es ruleId|archivo|línea.",
+  "presentation-view-model-conventions|src/private/presentation/screens/recovery/recovery.view-model.ts|26": {
+    "verdict": "confirmed",
+    "explanation": "El resultado del gateway entra al UiState como RecoverySessionDomainModel. El UiState sólo puede contener UI models: pasa result.value por RecoverySessionMapper.toUiModel antes de guardarlo.",
+    "suggestion": { "startLine": 26, "endLine": 26, "replacement": "        ...prev,\n        isLoading: false,\n        session: RecoverySessionMapper.toUiModel(result.value)," }
+  },
+  "presentation-view-model-conventions|src/private/presentation/screens/recovery/model/recovery.ui-state.ts|4": {
+    "verdict": "confirmed",
+    "explanation": "RecoveryUiState expone un modelo de dominio. Declara RecoverySessionUiModel en model/recovery-session.ui-model.ts con sólo los campos que la vista pinta.",
+    "suggestion": { "startLine": 4, "endLine": 4, "replacement": "  session: RecoverySessionUiModel | null;" }
+  },
+  "presentation-view-model-conventions|src/private/presentation/screens/recovery/model/recovery.ui-state.ts|1": {
+    "verdict": "confirmed",
+    "explanation": "El UiState importa desde domain/. Importa el UI model de la pantalla en su lugar.",
+    "suggestion": { "startLine": 1, "endLine": 1, "replacement": "import type { RecoverySessionUiModel } from './recovery-session.ui-model';" }
+  },
+  "presentation-screen-conventions|src/private/presentation/screens/recovery/recovery.screen.tsx|3": {
+    "verdict": "confirmed",
+    "explanation": "Una .screen.tsx sólo renderiza UI models que le entrega su view-model. Importar el modelo de dominio acopla la vista a domain/.",
+    "suggestion": { "startLine": 3, "endLine": 3, "replacement": "import type { RecoverySessionUiModel } from './model/recovery-session.ui-model';" }
+  },
+  "presentation-screen-conventions|src/private/presentation/screens/recovery/recovery.screen.tsx|8": {
+    "verdict": "confirmed",
+    "explanation": "La prop session usa el modelo de dominio; la pantalla debe recibir el UI model.",
+    "suggestion": { "startLine": 8, "endLine": 8, "replacement": "  session?: RecoverySessionUiModel;" }
+  },
+  "data-gateway-impl-conventions|src/private/data/gateway/recovery.gateway.impl.ts|10": {
+    "verdict": "confirmed",
+    "explanation": "En post/put/patch el body sólo se construye con Mapper.toDataModel. Armarlo a mano filtra nombres de transporte (device_id) fuera del mapper.",
+    "suggestion": { "startLine": 10, "endLine": 12, "replacement": "      const body = RecoveryOtpMapper.toDataModel({ deviceId, otp });\n      const response = await this.http.post('/otp/validate', { data: body });" }
+  },
+  "data-gateway-impl-conventions|src/private/data/gateway/recovery.gateway.impl.ts|11": {
+    "verdict": "false_positive",
+    "explanation": "Mismo hallazgo que la línea 10; se reporta una sola vez.",
+    "suggestion": null
+  },
+  "state-useeffect-cleanup|src/private/presentation/screens/recovery/recovery.view-model.ts|14": {
+    "verdict": "confirmed",
+    "explanation": "El intervalo sigue corriendo al desmontar la pantalla: fuga de memoria y setState sobre un componente desmontado. Devuelve la limpieza desde el efecto.",
+    "suggestion": { "startLine": 16, "endLine": 17, "replacement": "    const id = setInterval(() => setSeconds((s) => s - 1), 1000);\n\n    return () => clearInterval(id);\n  }, [isTimerActive]);" }
+  },
+  "lists-flatlist-optimized|src/private/presentation/screens/recovery/components/attempts-list/attempts-list.component.tsx|7": {
+    "verdict": "confirmed",
+    "explanation": "ScrollView + map renderiza todos los intentos de golpe. Usa FlatList virtualizada con keyExtractor estable y renderItem fuera del render.",
+    "suggestion": { "startLine": 7, "endLine": 13, "replacement": "    <FlatList\n      data={attempts}\n      keyExtractor={keyExtractor}\n      renderItem={renderAttempt}\n    />" }
+  },
+  "perf-no-inline-components|src/private/presentation/screens/recovery/recovery.screen.tsx|15": {
+    "verdict": "confirmed",
+    "explanation": "Footer se declara dentro de RecoveryScreen: en cada render es un tipo nuevo y React lo desmonta y monta. Muévelo a components/recovery-footer con sus props.",
+    "suggestion": { "startLine": 15, "endLine": 19, "replacement": "  // Mover a components/recovery-footer/recovery-footer.component.tsx\n  // <RecoveryFooter onResend={restartTimer} />" }
+  },
+  "conv-dev-logging|src/private/presentation/screens/recovery/recovery.view-model.ts|20": {
+    "verdict": "confirmed",
+    "explanation": "console.log sin guarda __DEV__ llega a producción e imprime el OTP. Quítalo o protégelo con __DEV__.",
+    "suggestion": { "startLine": 20, "endLine": 20, "replacement": "    if (__DEV__) console.log('submit otp');" }
+  },
+  "styles-stylesheet-create|src/private/presentation/screens/recovery/recovery.screen.tsx|26": {
+    "verdict": "confirmed",
+    "explanation": "Objeto de estilo inline: se crea en cada render. Muévelo a StyleSheet.create y toma el color del tema.",
+    "suggestion": { "startLine": 26, "endLine": 26, "replacement": "      <Text style={styles.timer}>{seconds}s</Text>" }
+  },
+  "values-conventions|src/private/presentation/screens/recovery/recovery.screen.tsx|17": {
+    "verdict": "confirmed",
+    "explanation": "Texto de pantalla hardcodeado. Los textos viven en values/strings.ts para reutilizarlos y probarlos sin tocar la vista.",
+    "suggestion": { "startLine": 17, "endLine": 17, "replacement": "      <Text>{strings.recovery.resendCode}</Text>" }
+  },
+  "nav-stack-navigator|src/private/presentation/screens/recovery/recovery.view-model.ts|9": {
+    "verdict": "confirmed",
+    "explanation": "useNavigation sin tipar permite navegar a rutas inexistentes. Tipa con los params del stack (recovery.params.ts).",
+    "suggestion": { "startLine": 9, "endLine": 9, "replacement": "  const navigation = useNavigation<NativeStackNavigationProp<RecoveryStackParams>>();" }
+  },
+  "api-async-error-handling|src/private/presentation/screens/recovery/recovery.view-model.ts|19": {
+    "verdict": "false_positive",
+    "explanation": "El gateway ya devuelve Result y nunca lanza; el flujo maneja el caso de error.",
+    "suggestion": null
+  }
+}

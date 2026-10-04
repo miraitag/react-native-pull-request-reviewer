@@ -1,0 +1,2 @@
+rule styles-stylesheet-create (HIGH) — 1 candidate hits
+src/private/presentation/screens/recovery/recovery.screen.tsx:26  [inline style object] <Text style={{ color: '#EC111A', marginTop: 8 }}>{seconds}s</Text>

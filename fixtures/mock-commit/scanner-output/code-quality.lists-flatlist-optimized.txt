@@ -1,0 +1,2 @@
+rule lists-flatlist-optimized (CRITICAL) — 1 candidate hits
+src/private/presentation/screens/recovery/components/attempts-list/attempts-list.component.tsx:7  [ScrollView + map (virtualize with FlatList)] <ScrollView> + .map(

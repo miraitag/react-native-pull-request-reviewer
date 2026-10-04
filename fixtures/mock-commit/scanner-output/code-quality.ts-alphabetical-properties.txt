@@ -1,0 +1,4 @@
+rule ts-alphabetical-properties (MEDIUM) — 3 candidate hits
+src/private/presentation/screens/recovery/components/attempts-list/attempts-list.props.ts:2  [properties not in alphabetical order] label → id
+src/private/presentation/screens/recovery/model/recovery.ui-state.ts:5  [properties not in alphabetical order] session → isLoading
+src/private/presentation/screens/recovery/recovery.screen.tsx:9  [properties not in alphabetical order] session → deviceId

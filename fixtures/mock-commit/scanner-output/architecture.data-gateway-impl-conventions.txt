@@ -1,0 +1,3 @@
+rule data-gateway-impl-conventions (HIGH) — 2 candidate hits
+src/private/data/gateway/recovery.gateway.impl.ts:10  [object literal as request (use Mapper.toDataModel)] const response = await this.http.post('/otp/validate', {
+src/private/data/gateway/recovery.gateway.impl.ts:11  [request body as object literal (use Mapper.toDataModel)] data: { otp, device_id: deviceId },

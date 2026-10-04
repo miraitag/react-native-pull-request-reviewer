@@ -1,0 +1,2 @@
+rule state-useeffect-cleanup (HIGH) — 1 candidate hits (heuristic: confirm each one)
+src/private/presentation/screens/recovery/recovery.view-model.ts:14  [timer/listener/subscription/request without cleanup] useEffect(...)

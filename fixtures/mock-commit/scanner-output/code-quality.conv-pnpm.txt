@@ -1,0 +1,4 @@
+rule conv-pnpm (HIGH) — 3 candidate hits
+.npmrc:1  [.npmrc without minimumReleaseAge] minimumReleaseAge
+.npmrc:1  [.npmrc without blockExoticSubdeps] blockExoticSubdeps
+package.json:1  [packageManager is not pnpm@x] packageManager
