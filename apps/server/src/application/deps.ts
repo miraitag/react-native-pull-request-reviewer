@@ -6,6 +6,7 @@ import type {
   ReviewRepository,
   RuleCatalogGateway,
   ScannerGateway,
+  SuppressionRepository,
   WorkspaceGateway,
 } from '../domain/gateway/ports.ts';
 
@@ -17,6 +18,7 @@ export interface AppDeps {
   repo: ReviewRepository;
   rules: RuleCatalogGateway;
   scanner: ScannerGateway;
+  suppressions: SuppressionRepository;
   settings: {
     aiConcurrency: number;
     aiMode: AiMode;

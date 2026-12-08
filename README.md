@@ -35,7 +35,7 @@ Para la IA simulada en mock pon `AI_MODE=bridge` (usa `fixtures/mock-commit/ai-r
 
 ## Con Bitbucket real
 
-1. En `.env.local`: `USE_MOCK=false`, `BITBUCKET_BASE_URL=https://bitbucket.agile.bns`, `BITBUCKET_TOKEN=<HTTP access token>`.
+1. En `.env.local`: `USE_MOCK=false`, `BITBUCKET_BASE_URL=https://bitbucket.agile.bns`, `PR_REVIEWER_BITBUCKET_TOKEN=<HTTP access token>`.
 2. Si Bitbucket usa la CA interna: `export NODE_EXTRA_CA_CERTS=/ruta/bns-root-ca.pem` antes de `pnpm dev`.
 3. VPN activa. Pega la URL de un commit (`…/projects/KEY/repos/repo/commits/<hash>`, también dentro de un PR).
 
@@ -49,11 +49,11 @@ Todo se puede editar desde **Configuración** (escribe `.env.local` y aplica sin
 La plataforma **no llama a ninguna API de IA externa**. Las tres opciones van detrás del mismo puerto
 `AiReviewGateway`, así que se cambian por `.env`:
 
-| Modo | Qué hace | Cuándo |
-|---|---|---|
-| `deterministic` | Sin IA. Explicación y ejemplo "Correct" sacados de `rules/<id>.md`. | Siempre funciona; base de todo. |
-| `handoff` | Genera un paquete autocontenido (`.data/handoff/<id>.prompt.md`). Lo pegas en Copilot Chat y pegas su JSON en la web. | Cero instalación, 100% dentro de la política. |
-| `bridge` | La extensión `tools/vscode-bridge` expone Copilot (`vscode.lm`) en `127.0.0.1:4318`. Automático, incluye "Generar/Regenerar con Copilot" por hallazgo. | Si la política permite instalar un `.vsix` local. |
+| Modo            | Qué hace                                                                                                                                               | Cuándo                                            |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
+| `deterministic` | Sin IA. Explicación y ejemplo "Correct" sacados de `rules/<id>.md`.                                                                                    | Siempre funciona; base de todo.                   |
+| `handoff`       | Genera un paquete autocontenido (`.data/handoff/<id>.prompt.md`). Lo pegas en Copilot Chat y pegas su JSON en la web.                                  | Cero instalación, 100% dentro de la política.     |
+| `bridge`        | La extensión `tools/vscode-bridge` expone Copilot (`vscode.lm`) en `127.0.0.1:4318`. Automático, incluye "Generar/Regenerar con Copilot" por hallazgo. | Si la política permite instalar un `.vsix` local. |
 
 ### Instalar el puente
 
@@ -64,14 +64,14 @@ code --install-extension tools/vscode-bridge/rn-reviewer-bridge.vsix
 
 En VS Code define `rnReviewerBridge.token` (= `COPILOT_BRIDGE_TOKEN`) y opcionalmente
 `rnReviewerBridge.modelFamily`. La primera vez VS Code pide permiso para que la extensión use Copilot.
-Comando útil: *Revisor RN: estado del puente*.
+Comando útil: _Revisor RN: estado del puente_.
 
 ## Ahorro de tokens y contexto
 
 - **El escáner hace la exploración.** El modelo nunca lee el repo: recibe sólo candidatos de `scan.mjs`.
 - **Sólo reglas con hits** y un extracto compacto (resumen + Incorrect/Correct, ≤1.8k caracteres).
 - **Un lote por regla**: la regla viaja una vez para todos sus candidatos.
-- **±`SNIPPET_RADIUS` líneas** numeradas por candidato; con alcance *commit + firmas importadas* se añaden
+- **±`SNIPPET_RADIUS` líneas** numeradas por candidato; con alcance _commit + firmas importadas_ se añaden
   sólo las firmas `export …` de los imports relativos, nunca los cuerpos.
 - **Salida JSON estricta y corta** validada con zod; el Markdown de Bitbucket se arma en código.
 - **Caché por hash(regla + fragmento)** en SQLite: el mismo código no se vuelve a pagar.
@@ -83,10 +83,26 @@ Comando útil: *Revisor RN: estado del puente*.
 - Sólo hallazgos **aceptados** o **editados** y marcados en la pantalla de Envío. Hay **modo prueba** que muestra el payload exacto.
 - Destino `auto`: el PR que contiene el commit (anclado con `diffType: COMMIT`) o, si no hay, el commit.
 - Línea dentro del diff → comentario en línea; fuera del diff → comentario de archivo.
-- Formato `auto`: ` ```suggestion ` en PR (botón *Aplicar*) y ` ```diff ` en commit. Un parche de varias
+- Formato `auto`: ` ```suggestion ` en PR (botón _Aplicar_) y ` ```diff ` en commit. Un parche de varias
   líneas se manda como diff para no reemplazar de más. Verifica que tu versión de Bitbucket muestre
   sugerencias; si no, fija `BITBUCKET_SUGGESTION_FORMAT=diff`.
 - Comentario de resumen opcional con la tabla por categoría.
+
+### Comentarios en español
+
+Las skills están en inglés y siguen siendo la fuente del análisis. El título y resumen de cada regla y las notas
+de `scan.mjs` se traducen con el catálogo versionado
+[`rule-translations.es.json`](apps/server/src/infrastructure/rules/rule-translations.es.json), así los comentarios
+salen en español también en modo `deterministic`, sin tokens. Cada regla guarda el hash del texto en inglés:
+si la skill cambia, Configuración y "Probar conexiones" avisan. Para actualizar:
+
+```bash
+pnpm translations check                 # qué falta o quedó desactualizado
+pnpm translations prompt                # escribe .data/handoff/translations.prompt.md para Copilot Chat
+pnpm translations apply respuesta.json  # fusiona la respuesta y recalcula los hashes
+```
+
+Con IA (`bridge`/`handoff`) el modelo también redacta título y explicación en español.
 
 ## Arquitectura
 
@@ -110,9 +126,10 @@ vista Bitbucket, edición Markdown, atajos J/K/A/E/D) · **Envío** · **Configu
 
 ## Scripts
 
-| Comando | |
-|---|---|
-| `pnpm dev` | API + web con recarga |
-| `pnpm start` | Compila la web y la sirve desde la API |
-| `pnpm typecheck` | Typecheck de todo el monorepo |
-| `pnpm bridge:package` | Empaqueta la extensión puente |
+| Comando                                    |                                                        |
+| ------------------------------------------ | ------------------------------------------------------ |
+| `pnpm dev`                                 | API + web con recarga                                  |
+| `pnpm start`                               | Compila la web y la sirve desde la API                 |
+| `pnpm typecheck`                           | Typecheck de todo el monorepo                          |
+| `pnpm translations <check\|prompt\|apply>` | Mantiene las traducciones al español de reglas y notas |
+| `pnpm bridge:package`                      | Empaqueta la extensión puente                          |

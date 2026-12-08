@@ -13,9 +13,17 @@ interface SeverityDotProps {
   severity: Severity | null;
 }
 
-export const SeverityDot = ({ severity }: SeverityDotProps) => (
-  <span className={`dot ${severity ? strings.severityClass[severity] : ''}`} aria-hidden="true" />
-);
+export const SeverityDot = ({ severity }: SeverityDotProps) =>
+  severity ? (
+    <span
+      className={`dot ${strings.severityClass[severity]}`}
+      role="img"
+      aria-label={`Severidad ${SEVERITY_LABELS[severity].toLowerCase()}`}
+      title={`Severidad ${SEVERITY_LABELS[severity].toLowerCase()}`}
+    />
+  ) : (
+    <span className="dot" aria-hidden="true" />
+  );
 
 interface StatusBadgeProps {
   status: FindingStatus;

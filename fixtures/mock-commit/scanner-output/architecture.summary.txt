@@ -4,6 +4,7 @@ CRITICAL 3    Presentation            presentation-view-model-conventions     sr
 CRITICAL 2    Presentation            presentation-screen-conventions         src/private/presentation/screens/recovery/recovery.screen.tsx:3
 CRITICAL 1    Public                  public-api-conventions                  src/public/index.ts:1
 HIGH     2    Data                    data-gateway-impl-conventions           src/private/data/gateway/recovery.gateway.impl.ts:10
+HIGH     1    Data                    data-model-conventions                  src/private/data/api/model/recovery-session.data-model.ts:2
 MEDIUM   1    Names                   conv-ts-file-suffixes                   src/private/presentation/screens/recovery/types.ts:1
 MEDIUM   1    Presentation structure  values-conventions                      src/private/presentation/screens/recovery/recovery.screen.tsx:17  (heuristic)
 clean: 15 | n/a: 3 (schemas-conventions, forms-conventions, forms-dynamic-conventions) | baseline-suppressed: 0

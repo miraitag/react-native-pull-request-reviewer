@@ -15,7 +15,11 @@
     "start": "pnpm --filter @rnr/web build && pnpm --filter @rnr/server start",
     "build": "pnpm --filter @rnr/web build",
     "typecheck": "pnpm -r typecheck",
-    "bridge:package": "pnpm --filter rn-reviewer-bridge package"
+    "test": "pnpm --filter @rnr/server test",
+    "translations": "pnpm --filter @rnr/server translations",
+    "bridge:package": "pnpm --filter rn-reviewer-bridge package",
+    "clean:cache": "rm -rf apps/*/dist apps/*/build packages/*/dist packages/*/build coverage apps/web/.vite tools/vscode-bridge/out .tmp tmp logs *.log && find . -name node_modules -prune -o \\( -name '*.tsbuildinfo' -o -name '*.vsix' \\) -print -exec rm -f {} + && find . -path '*/node_modules/.vite' -prune -exec rm -rf {} + && find fixtures -path '*/.scotia-audit/*' ! -name profile.md -exec rm -rf {} + 2>/dev/null; true",
+    "clean:all": "pnpm run clean:cache && rm -rf node_modules apps/*/node_modules packages/*/node_modules tools/*/node_modules .pnpm-store .data && pnpm store prune"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

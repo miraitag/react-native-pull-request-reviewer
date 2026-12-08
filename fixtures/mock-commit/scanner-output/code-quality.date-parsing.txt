@@ -1,0 +1,2 @@
+rule date-parsing (CRITICAL) — 1 candidate hits
+src/private/data/mapper/recovery-session.mapper.ts:6  [string from the API parsed with new Date (confirm format: date-only → UTC)] expiresAt: new Date(data.expires_at),

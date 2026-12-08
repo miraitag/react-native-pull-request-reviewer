@@ -1,28 +1,37 @@
-import { CATEGORIES, SEVERITY_ORDER, SKILL_LABELS, categoryRank, type SkillId } from '@rnr/shared';
+import {
+  SEVERITY_ORDER,
+  categoriesFor,
+  categoryRank,
+  type SkillDescriptor,
+} from '@rnr/shared';
 import type { FindingDomainModel } from '../../../../domain/model/review.domain-model.ts';
 import type { CategoryNavGroupUiModel, FindingListItemUiModel } from '../model/findings.ui-model.ts';
 
 const basename = (p: string) => p.split('/').pop() ?? p;
 
 export const FindingsMapper = {
-  /** Orden de revisión: categoría (adentro→afuera), severidad, archivo, línea. */
-  sort: (xs: FindingDomainModel[]): FindingDomainModel[] =>
+  /** Orden de revisión: skill y categoría (según el catálogo), severidad, archivo, línea. */
+  sort: (xs: FindingDomainModel[], skills: SkillDescriptor[]): FindingDomainModel[] =>
     [...xs].sort((a, b) =>
-      categoryRank(a.categoryId) - categoryRank(b.categoryId)
+      categoryRank(skills, a.skill, a.categoryId) - categoryRank(skills, b.skill, b.categoryId)
       || SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity]
       || a.file.localeCompare(b.file)
       || a.line - b.line),
 
-  toNavGroups: (xs: FindingDomainModel[], skills: SkillId[]): CategoryNavGroupUiModel[] =>
-    skills.map((skill) => ({
-      items: CATEGORIES.filter((c) => c.skill === skill).map((c) => {
-        const items = xs.filter((f) => f.categoryId === c.id);
-        const worst = items.reduce<FindingDomainModel['severity'] | null>((w, f) => (w === null || SEVERITY_ORDER[f.severity] < SEVERITY_ORDER[w] ? f.severity : w), null);
-        return { count: items.length, id: c.id, label: c.label, reviewed: items.filter((f) => f.status !== 'pending').length, worst };
-      }),
-      skill,
-      title: SKILL_LABELS[skill],
-    })),
+  /** Skills del catálogo más las que sólo aparecen en hallazgos (revisiones con otra versión). */
+  toNavGroups: (xs: FindingDomainModel[], skills: SkillDescriptor[]): CategoryNavGroupUiModel[] =>
+    [...new Set([...skills.map((s) => s.skill), ...xs.map((f) => f.skill)])].map((skill) => {
+      const mine = xs.filter((f) => f.skill === skill);
+      return {
+        items: categoriesFor(skills, skill, mine.map((f) => f.categoryId)).map((c) => {
+          const items = mine.filter((f) => f.categoryId === c.id);
+          const worst = items.reduce<FindingDomainModel['severity'] | null>((w, f) => (w === null || SEVERITY_ORDER[f.severity] < SEVERITY_ORDER[w] ? f.severity : w), null);
+          return { count: items.length, id: c.id, label: c.label, reviewed: items.filter((f) => f.status !== 'pending').length, worst };
+        }),
+        skill,
+        title: skills.find((s) => s.skill === skill)?.label ?? skill,
+      };
+    }),
 
   toListItem: (f: FindingDomainModel): FindingListItemUiModel => ({
     id: f.id,

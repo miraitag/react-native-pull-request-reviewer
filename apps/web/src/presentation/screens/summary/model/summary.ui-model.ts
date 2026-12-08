@@ -6,7 +6,7 @@ export interface CategoryCardUiModel {
   label: string;
   order: string;
   reviewed: number;
-  rules: { count: number; ruleId: string }[];
+  rules: { count: number; ruleId: string; ruleTitle: string }[];
   segments: { severity: Severity; width: string }[];
   total: number;
   worst: Severity | null;
@@ -28,7 +28,9 @@ export interface KpiUiModel {
 }
 
 export interface SummaryUiModel {
-  commitLine: string;
+  commitFacts: { label: string; value: string }[];
+  /** Siguiente paso según el avance: empezar, continuar o enviar. */
+  cta: { label: string; path: "/findings" | "/publish" };
   contextRows: { label: string; value: string }[];
   falsePositives: number;
   groups: SkillGroupUiModel[];

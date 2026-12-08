@@ -1,9 +1,48 @@
+# Dependencies
 node_modules/
-dist/
-out/
-*.vsix
-.env
-.env.local
-.data/
-.DS_Store
+.pnpm-store/
+
+# Build outputs
+apps/*/dist/
+apps/*/build/
+packages/*/dist/
+packages/*/build/
+coverage/
 *.tsbuildinfo
+
+# Vite / web
+apps/web/dist/
+apps/web/.vite/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary files
+.tmp/
+tmp/
+
+# Runtime data (SQLite, clones of reviewed repos, handoff prompts)
+.data/
+
+# VS Code bridge build + package
+tools/vscode-bridge/out/
+*.vsix
+
+# Scanner baseline / reports created when auditing the fixture
+fixtures/**/.scotia-audit/*
+!fixtures/**/.scotia-audit/profile.md

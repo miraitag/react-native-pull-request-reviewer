@@ -1,0 +1,2 @@
+rule data-model-conventions (HIGH) — 1 candidate hits
+src/private/data/api/model/recovery-session.data-model.ts:2  [Request/Response must be a namespace (with Payload + nested interfaces)] export interface Response {

@@ -1,0 +1,756 @@
+{
+  "categories": {
+    "architecture/data": "Datos",
+    "architecture/domain": "Dominio",
+    "architecture/layer": "Límites entre capas",
+    "architecture/model": "Modelos",
+    "architecture/naming": "Nombres",
+    "architecture/presentation": "Presentación",
+    "architecture/public": "API pública",
+    "architecture/structure": "Estructura de presentación",
+    "code-quality/anim": "Animaciones",
+    "code-quality/api": "APIs y datos",
+    "code-quality/components": "Componentes",
+    "code-quality/conv": "Convenciones",
+    "code-quality/date": "Fechas",
+    "code-quality/lists": "Listas",
+    "code-quality/nav": "Navegación",
+    "code-quality/perf": "Performance",
+    "code-quality/state": "Estado y Hooks",
+    "code-quality/styles": "Estilos",
+    "code-quality/ts": "TypeScript"
+  },
+  "notes": {
+    ".npmrc without blockExoticSubdeps": ".npmrc sin blockExoticSubdeps",
+    ".npmrc without minimumReleaseAge": ".npmrc sin minimumReleaseAge",
+    ".tsx without JSX (use .ts)": ".tsx sin JSX (usa .ts)",
+    "{} coordinated useState in provider (consider useReducer)": "{} useState coordinados en el provider (considera useReducer)",
+    "{} handlers (>{})": "{} handlers (>{})",
+    "{} JSX elements (>{})": "{} elementos JSX (>{})",
+    "{} lines (>{})": "{} líneas (>{})",
+    "{} missing from runtime dependencies": "{} no está en las dependencias de runtime",
+    "{} sibling margins (consider gap on the container)": "{} márgenes entre hermanos (considera gap en el contenedor)",
+    "{} useState/useReducer (>{})": "{} useState/useReducer (>{})",
+    "animating a layout property": "se anima una propiedad de layout",
+    "any": "any",
+    "array state next to RHF (useFieldArray)": "estado de arreglo junto a RHF (usa useFieldArray)",
+    "as XStyle (use satisfies)": "as XStyle (usa satisfies)",
+    "await drives UI/navigation without try/catch": "await que controla UI/navegación sin try/catch",
+    "barrel index in domain/model": "barrel index en domain/model",
+    "BLOCKED state not handled (openSettings)": "no se maneja el estado BLOCKED (openSettings)",
+    "business logic in navigator": "lógica de negocio en el navigator",
+    "callback not wrapped in useCallback (runs on every render)": "callback sin useCallback (se recrea en cada render)",
+    "canvas-core missing: colors must come from canvasTheme": "falta canvas-core: los colores deben venir de canvasTheme",
+    "class component": "componente de clase",
+    "component declared inside another component": "componente declarado dentro de otro componente",
+    "component without <comp>.props.ts": "componente sin <comp>.props.ts",
+    "components/ outside screens/": "components/ fuera de screens/",
+    "conditionally mounted modal (pass visible instead)": "modal montado condicionalmente (usa visible)",
+    "console.* must not be committed": "No se debe subir ningún console.*",
+    "context hook without guard (throw outside provider)": "hook de contexto sin guarda (lanzar error fuera del provider)",
+    "context state must hold domain models only": "el estado del contexto sólo debe guardar domain models",
+    "contract declared in private (move to src/public/contracts/)": "contrato declarado en private (muévelo a src/public/contracts/)",
+    "contract not exposed via export const XMapper = { … } (wrap it in a mapper object)": "contrato no expuesto con export const XMapper = { … } (envuélvelo en un objeto mapper)",
+    "contract used in a component (only screens / view-models)": "contrato usado en un componente (sólo screens / view-models)",
+    "Controller rules ignored by the resolver": "las rules del Controller las ignora el resolver",
+    "createContext without <T | undefined>": "createContext sin <T | undefined>",
+    "data depends on React / RN": "data depende de React / RN",
+    "data imports presentation-side code": "data importa código del lado de presentation",
+    "data model crosses the data boundary": "el data model cruza la frontera de data",
+    "data model file must be *.data-model.ts": "el archivo de modelo de datos debe ser *.data-model.ts",
+    "data model leaks in return type": "el modelo de datos se filtra en el tipo de retorno",
+    "data uses a non-infrastructure contract": "data usa un contrato que no es de infraestructura",
+    "data-returning contract in a screen (move to the view-model)": "contrato que devuelve datos en una screen (muévelo al view-model)",
+    "DataModel declared outside data/": "DataModel declarado fuera de data/",
+    "date format literal (values/dates)": "literal de formato de fecha (values/dates)",
+    "date-only string parsed as UTC (previous day in Mexico)": "fecha sin hora parseada como UTC (día anterior en México)",
+    "Date.parse: engine-dependent (explicit parse in the data mapper)": "Date.parse depende del motor (parsea explícitamente en el mapper de datos)",
+    "dates compared by reference (getTime())": "fechas comparadas por referencia (usa getTime())",
+    "day as milliseconds (calendar math)": "día como milisegundos (usa aritmética de calendario)",
+    "debug date format used as text": "formato de fecha de depuración usado como texto",
+    "default export in utils": "export default en utils",
+    "destructuring not in alphabetical order": "desestructuración fuera de orden alfabético",
+    "device locale (pass dates.locale)": "locale del dispositivo (pasa dates.locale)",
+    "Dimensions.get (use useWindowDimensions)": "Dimensions.get (usa useWindowDimensions)",
+    "domain depends on React / RN": "domain depende de React / RN",
+    "domain fields copied into the state (create UiModel + toUiModel)": "campos de dominio copiados al estado (crea UiModel + toUiModel)",
+    "domain imports an outer layer": "domain importa una capa externa",
+    "domain imports the contracts package": "domain importa el paquete de contratos",
+    "domain model file must be *.domain-model.ts": "el archivo de modelo de dominio debe ser *.domain-model.ts",
+    "domain model in UiState": "modelo de dominio en UiState",
+    "domain/data model in UiState (use an XUiModel mapped with toUiModel in the view-model)": "modelo de dominio/data en UiState (usa un XUiModel mapeado con toUiModel en el view-model)",
+    "DomainModel declared outside domain/": "DomainModel declarado fuera de domain/",
+    "double ownership: state injected AND created by the provider": "doble propiedad: el estado se inyecta Y lo crea el provider",
+    "empty string → strings.common.empty": "cadena vacía → strings.common.empty",
+    "error shown without touched/onBlur gating": "error mostrado sin depender de touched/onBlur",
+    "eslint {}": "eslint {}",
+    "exhaustive-deps disabled (justify or fix)": "exhaustive-deps desactivado (justifícalo o corrígelo)",
+    "exported hook without use prefix": "hook exportado sin prefijo use",
+    "exports a helper (keep it private)": "exporta un helper (mantenlo privado)",
+    "exports a non-toUiModel symbol": "exporta un símbolo que no es toUiModel",
+    "file name not kebab-case": "nombre de archivo no está en kebab-case",
+    "fixed width ≥ 200": "ancho fijo ≥ 200",
+    "FlatList without keyExtractor": "FlatList sin keyExtractor",
+    "form missing: {}": "al formulario le falta: {}",
+    "form submits without handleSubmit": "el formulario se envía sin handleSubmit",
+    "formatter created per call/render (module scope or useMemo)": "formatter creado en cada llamada/render (a nivel de módulo o useMemo)",
+    "gateway impl imported outside the provider (composition root)": "gateway impl importado fuera del provider (composition root)",
+    "gateway input built inline (use Mapper.toDataModel)": "entrada del gateway armada inline (usa Mapper.toDataModel)",
+    "gateway Result not branched on success/failure": "el Result del gateway no se ramifica en éxito/falla",
+    "gateway result stored without toUiModel": "resultado del gateway guardado sin toUiModel",
+    "generic file name without suffix": "nombre de archivo genérico sin sufijo",
+    "getYear is deprecated (getFullYear)": "getYear está obsoleto (usa getFullYear)",
+    "grouped list with nested map (use SectionList)": "lista agrupada con map anidado (usa SectionList)",
+    "hardcoded color → canvasTheme (theme hook), else values/colors.ts": "color hardcodeado → canvasTheme (hook de tema), si no values/colors.ts",
+    "has Request/Response: main model must be a namespace": "tiene Request/Response: el modelo principal debe ser un namespace",
+    "hook called conditionally / in a loop": "hook llamado de forma condicional / dentro de un ciclo",
+    "hook file without use prefix": "archivo de hook sin prefijo use",
+    "hook outside a hooks/ folder": "hook fuera de una carpeta hooks/",
+    "host navigation/lifecycle contract outside a screen": "contrato de navegación/ciclo de vida del host fuera de una screen",
+    "Image without accessibilityLabel": "Image sin accessibilityLabel",
+    "import through domain/model barrel": "import a través del barrel de domain/model",
+    "imports another layer": "importa de otra capa",
+    "independent sequential awaits (Promise.all)": "awaits secuenciales independientes (usa Promise.all)",
+    "index used as key": "índice usado como key",
+    "infrastructure contract in presentation (gateway only; nested feature props in the view-model)": "contrato de infraestructura en presentation (sólo en el gateway; props de features anidados en el view-model)",
+    "inline arrow/function in JSX prop (use a named handler by reference)": "arrow/función inline en una prop de JSX (usa un handler con nombre por referencia)",
+    "inline context value (wrap in useMemo)": "valor de contexto inline (envuélvelo en useMemo)",
+    "inline list sub-component (hoist to module scope)": "subcomponente de lista inline (muévelo al nivel del módulo)",
+    "inline mapping (use Mapper.toDomainModel)": "mapeo inline (usa Mapper.toDomainModel)",
+    "inline navigate in JSX (wrap in a handleNavigateTo* handler, pass by reference)": "navigate inline en JSX (envuélvelo en un handler handleNavigateTo* y pásalo por referencia)",
+    "inline object type (declare a nested interface)": "tipo de objeto en línea (declara una interface anidada)",
+    "inline object type (declare it in namespace {})": "tipo de objeto en línea (decláralo en el namespace {})",
+    "inline style object": "objeto de estilo inline",
+    "inline validation message (use values/strings)": "mensaje de validación inline (usa values/strings)",
+    "Intl.RelativeTimeFormat is not in Hermes (no polyfill in package.json)": "Intl.RelativeTimeFormat no existe en Hermes (no hay polyfill en package.json)",
+    "JS stack (use native-stack)": "stack en JS (usa native-stack)",
+    "JS-driven animation": "animación ejecutada en JS",
+    "left operand of && may be 0 or \"\"": "el operando izquierdo de && puede ser 0 o \"\"",
+    "legacy -model suffix": "sufijo -model obsoleto",
+    "legacy model suffix": "sufijo de modelo obsoleto",
+    "library pattern for UI text (evaluate Intl.DateTimeFormat)": "patrón de librería para texto de UI (evalúa Intl.DateTimeFormat)",
+    "locale literal (use dates.locale)": "literal de locale (usa dates.locale)",
+    "logic in public component": "lógica en un componente público",
+    "logic inside values/": "lógica dentro de values/",
+    "long pure function inside a component (util candidate)": "función pura larga dentro de un componente (candidata a util)",
+    "main domain model must be an exported interface XDomainModel": "el modelo de dominio principal debe ser una interface exportada XDomainModel",
+    "manual field state next to RHF": "estado manual de campos junto a RHF",
+    "manual offset (use the timeZone option)": "offset manual (usa la opción timeZone)",
+    "mapper without a toDomainModel/toDataModel contract": "mapper sin contrato toDomainModel/toDataModel",
+    "mapper without a toUiModel/toDataModel contract": "mapper sin contrato toUiModel/toDataModel",
+    "missing sibling <name>.utils-params.ts": "falta el archivo hermano <name>.utils-params.ts",
+    "mixes runtime enum with types": "mezcla enums de runtime con tipos",
+    "Modal without onRequestClose": "Modal sin onRequestClose",
+    "model built from another model via intersection (inline the fields into a standalone model)": "modelo construido a partir de otro con intersección (copia los campos en un modelo independiente)",
+    "model extends another model (inline the fields into a standalone, independent model)": "el modelo extiende otro modelo (copia los campos en un modelo independiente)",
+    "model suffix in mapper name": "sufijo de modelo en el nombre del mapper",
+    "model/transport suffix in mapper name": "sufijo de modelo/transporte en el nombre del mapper",
+    "module instance per call (create once)": "instancia del módulo en cada llamada (créala una vez)",
+    "moment import": "import de moment",
+    "moment is in maintenance mode (Intl + native / date-fns)": "moment está en modo mantenimiento (usa Intl + nativo / date-fns)",
+    "month / weekday names by hand (Intl provides them)": "nombres de meses / días escritos a mano (Intl los provee)",
+    "month argument is 0-based (confirm - 1)": "el argumento del mes empieza en 0 (confirma el - 1)",
+    "more than one date library": "más de una librería de fechas",
+    "move into 'export namespace {} { … }' below the main interface": "muévelo a 'export namespace {} { … }' debajo de la interfaz principal",
+    "move into namespace {}": "muévelo al namespace {}",
+    "must be *.navigator.tsx / *.params.ts": "debe ser *.navigator.tsx / *.params.ts",
+    "must be <screen>.schema.ts": "debe ser <screen>.schema.ts",
+    "mutable store in context without React state": "store mutable en el contexto sin estado de React",
+    "namespace must have the main interface name ({})": "el namespace debe tener el nombre de la interfaz principal ({})",
+    "namespace without DataModel suffix": "namespace sin sufijo DataModel",
+    "navigator created outside presentation/navigation/": "navigator creado fuera de presentation/navigation/",
+    "navigator without ParamList generic": "navigator sin genérico ParamList",
+    "no dependency array": "sin arreglo de dependencias",
+    "no isSensorAvailable() guard": "sin verificación isSensorAvailable()",
+    "no timeZone (profile date_time_zone: {})": "sin timeZone (perfil date_time_zone: {})",
+    "non-contract method in mapper object": "método fuera del contrato en el objeto mapper",
+    "non-domain model in gateway": "modelo que no es de dominio en el gateway",
+    "non-ISO string (Invalid Date on Hermes)": "cadena no ISO (Invalid Date en Hermes)",
+    "non-pnpm lockfile": "lockfile que no es de pnpm",
+    "now read at render (view-model / handler / lazy initializer)": "se lee la hora actual en el render (muévelo al view-model / handler / inicializador lazy)",
+    "now read in JSX": "se lee la hora actual en el JSX",
+    "object literal as request (use Mapper.toDataModel)": "objeto literal como petición (usa Mapper.toDataModel)",
+    "packageManager is not pnpm@x": "packageManager no es pnpm@x",
+    "parallel field state for runtime fields": "estado paralelo de campos para campos de runtime",
+    "params file must be <name>.utils-params.ts (kebab-case, not .utils.params.ts)": "el archivo de params debe ser <name>.utils-params.ts (kebab-case, no .utils.params.ts)",
+    "params not typed with XUtilsParams.Fn": "params no tipados con XUtilsParams.Fn",
+    "params without XUtilsParams namespace": "params sin namespace XUtilsParams",
+    "platform ternary in component (Platform.select in StyleSheet)": "ternario de plataforma en el componente (usa Platform.select en StyleSheet)",
+    "platform-specific constant without Platform": "constante específica de plataforma sin Platform",
+    "positional parameters (use one XUtilsParams.Fn object)": "parámetros posicionales (usa un objeto XUtilsParams.Fn)",
+    "presentation imports data/ (only the provider may import *.gateway.impl)": "presentation importa data/ (sólo el provider puede importar *.gateway.impl)",
+    "properties not in alphabetical order": "propiedades fuera de orden alfabético",
+    "props copied into state": "props copiadas al estado",
+    "props spread into child (pass props explicitly)": "props esparcidas al hijo (pasa las props explícitamente)",
+    "props.x access (destructure)": "acceso props.x (desestructura)",
+    "props/params not destructured in the signature": "props/params no desestructurados en la firma",
+    "public barrel exports internals": "el barrel público exporta elementos internos",
+    "public imports internals (only provider + navigator)": "public importa internos (sólo provider + navigator)",
+    "raw useContext in screens (use a contexts/hooks accessor)": "useContext directo en pantallas (usa un accesor de contexts/hooks)",
+    "React hook inside utils (make it a hook)": "hook de React dentro de utils (conviértelo en hook)",
+    "React.FC": "React.FC",
+    "READ_EXTERNAL_STORAGE without maxSdkVersion": "READ_EXTERNAL_STORAGE sin maxSdkVersion",
+    "regex literal (values/regex)": "literal de regex (values/regex)",
+    "register() on a native input (use Controller)": "register() en un input nativo (usa Controller)",
+    "relative time built by hand (one helper / Intl.RelativeTimeFormat)": "tiempo relativo armado a mano (un helper / Intl.RelativeTimeFormat)",
+    "remote Image without dimensions": "Image remota sin dimensiones",
+    "render function inside a component (make it a subcomponent)": "función de render dentro de un componente (conviértela en subcomponente)",
+    "render reads imperative getState()": "el render lee getState() imperativo",
+    "request '{}' not built by Mapper.toDataModel": "la petición '{}' no se construye con Mapper.toDataModel",
+    "request body as object literal (use Mapper.toDataModel)": "cuerpo de la petición como objeto literal (usa Mapper.toDataModel)",
+    "request expression not built by Mapper.toDataModel": "la expresión de la petición no se construye con Mapper.toDataModel",
+    "request without check": "request sin check",
+    "Request/Response must be a namespace (with Payload + nested interfaces)": "Request/Response debe ser un namespace (con Payload + interfaces anidadas)",
+    "resizeMode=\"stretch\" distorts": "resizeMode=\"stretch\" deforma la imagen",
+    "rest operator in props/params": "operador rest en props/parámetros",
+    "return is not Promise<Result<…>>": "el retorno no es Promise<Result<…>>",
+    "returned model keys not in alphabetical order (A→Z)": "las llaves del modelo devuelto no están en orden alfabético (A→Z)",
+    "returns transport payload": "devuelve el payload de transporte",
+    "role suffix must be .context/.provider/.provider.props": "el sufijo de rol debe ser .context/.provider/.provider.props",
+    "root barrel exports internals": "el barrel raíz exporta elementos internos",
+    "root barrel must re-export ./public": "el barrel raíz debe reexportar ./public",
+    "runtime defaultValues without reset()": "defaultValues de runtime sin reset()",
+    "SafeAreaView from react-native (use safe-area-context)": "SafeAreaView de react-native (usa safe-area-context)",
+    "schema built inside a component": "schema construido dentro de un componente",
+    "schema depends on domain/data": "el schema depende de domain/data",
+    "schema factory called inline (useMemo it)": "factory del schema llamada inline (usa useMemo)",
+    "schema factory outside <screen>.schema.ts": "factory del schema fuera de <screen>.schema.ts",
+    "schema not wrapped with createYupSchema<FormFields>": "schema sin envolver con createYupSchema<FormFields>",
+    "screen file must end in .screen.tsx": "el archivo de pantalla debe terminar en .screen.tsx",
+    "screen import not <name>.screen": "el import de la pantalla no es <name>.screen",
+    "screen text literal in JSX (values/strings)": "texto literal de pantalla en JSX (values/strings)",
+    "screen text literal in prop (values/strings)": "texto literal de pantalla en una prop (values/strings)",
+    "screen uses domain/data model": "la pantalla usa un modelo de dominio o de datos",
+    "screen-props navigation (read params via useRoute, navigation via useNavigation)": "navegación por props de pantalla (lee params con useRoute y la navegación con useNavigation)",
+    "screen/component reaches beyond UI models (move to the view-model)": "screen/componente va más allá de los UI models (muévelo al view-model)",
+    "ScrollView + map (virtualize with FlatList)": "ScrollView + map (virtualiza con FlatList)",
+    "SectionList without keyExtractor": "SectionList sin keyExtractor",
+    "separate styles file (styles are collocated in the .tsx)": "archivo de estilos separado (los estilos van junto al .tsx)",
+    "ServiceError in UiState (map it to an error UiModel)": "ServiceError en UiState (mapéalo a un UiModel de error)",
+    "setMonth(getMonth() ± n) overflows month end (addMonths)": "setMonth(getMonth() ± n) se desborda a fin de mes (usa addMonths)",
+    "setState after await/then without cancellation (stale or unmounted update)": "setState después de await/then sin cancelación (actualización obsoleta o desmontada)",
+    "setter reads current state (use prev =>)": "el setter lee el estado actual (usa prev =>)",
+    "side effect in schema module": "efecto secundario en el módulo del schema",
+    "side effect in screen (move to view-model)": "efecto secundario en la pantalla (muévelo al view-model)",
+    "single style wrapped in an array": "un solo estilo envuelto en un arreglo",
+    "snake_case transport field": "campo de transporte en snake_case",
+    "split candidate: {}": "candidato a dividir: {}",
+    "spread as request (use Mapper.toDataModel)": "spread como petición (usa Mapper.toDataModel)",
+    "state contract outside contexts/state/": "contrato de estado fuera de contexts/state/",
+    "state is set but never read (remove it or use useRef)": "el estado se asigna pero nunca se lee (elimínalo o usa useRef)",
+    "state never rendered nor a dependency (useRef?)": "estado que no se renderiza ni es dependencia (¿useRef?)",
+    "state synced from other state/props (derive during render)": "estado sincronizado desde otro estado/props (derívalo en el render)",
+    "static list in mapper/ (move to values)": "lista estática en mapper/ (muévela a values)",
+    "string from the API parsed with new Date (confirm format: date-only → UTC)": "cadena de la API parseada con new Date (confirma el formato: solo fecha → UTC)",
+    "string index signature (prefer Record<Union, V>)": "firma de índice string (prefiere Record<Union, V>)",
+    "submit button not gated by isValid": "botón de envío no condicionado por isValid",
+    "symbol without DomainModel suffix": "símbolo sin sufijo DomainModel",
+    "symbol without UiModel suffix": "símbolo sin sufijo UiModel",
+    "theme context stores raw colors": "el contexto del tema guarda colores directos",
+    "timer in useState (use useRef)": "timer en useState (usa useRef)",
+    "timer/listener/subscription/request without cleanup": "timer, listener, suscripción o petición sin limpieza",
+    "toISOString is UTC: next day after 18:00 in Mexico": "toISOString es UTC: da el día siguiente después de las 18:00 en México",
+    "toLocale*String in a list/loop (one formatter per item)": "toLocale*String en una lista/ciclo (un formatter por elemento)",
+    "Touchable* (use Pressable / base button)": "Touchable* (usa Pressable / botón base)",
+    "transport term in domain declaration": "término de transporte en una declaración de dominio",
+    "transport term in domain file name": "término de transporte en un nombre de archivo de dominio",
+    "transport term in domain property": "término de transporte en una propiedad de dominio",
+    "transport term in UI name": "término de transporte en un nombre de UI",
+    "transport word in main namespace name: name it after the concept (Request/Response belong to nested namespaces)": "palabra de transporte en el nombre del namespace principal: nómbralo por el concepto (Request/Response van en namespaces anidados)",
+    "try/catch in view-model (network layer handles errors; branch on Result success/failure)": "try/catch en el view-model (la capa de red maneja los errores; ramifica el Result en éxito/falla)",
+    "UI concern in data mapper": "lógica de UI en un mapper de datos",
+    "UI mapper touches data models": "el mapper de UI usa modelos de datos",
+    "UI model imports data/domain": "el modelo de UI importa de data/domain",
+    "UI model imports domain/data (convert in the UI mapper)": "El UI model importa domain/data (conviértelo en el UI mapper)",
+    "UI model in .model.ts (use .ui-model.ts; .model.ts only for FormFields / component-local models)": "modelo de UI en .model.ts (usa .ui-model.ts; .model.ts sólo para FormFields / modelos locales del componente)",
+    "UI model in domain": "UI model en domain",
+    "UiModel declared outside presentation/": "UiModel declarado fuera de presentation/",
+    "uncontrolled TextInput (no value)": "TextInput no controlado (sin value)",
+    "undirected payload (interface DataModel): ask Request vs Response, then nest its fields as Payload": "payload sin dirección (interface DataModel): define si es Request o Response y anida sus campos como Payload",
+    "untyped navigation (use useNavigation<NavigationProp<…>>)": "navegación sin tipar (usa useNavigation<NavigationProp<…>>)",
+    "untyped response.json()": "response.json() sin tipar",
+    "untyped route (use useRoute<RouteProp<…>>)": "route sin tipar (usa useRoute<RouteProp<…>>)",
+    "useForm not typed with <Feature>FormFields": "useForm no tipado con <Feature>FormFields",
+    "useForm with Yup but no resolver": "useForm con Yup pero sin resolver",
+    "useIsFocused only drives an effect (use useFocusEffect)": "useIsFocused solo dispara un efecto (usa useFocusEffect)",
+    "useRef without generic": "useRef sin genérico",
+    "useState without generic (type not inferable)": "useState sin genérico (el tipo no se puede inferir)",
+    "useState(new Date()) → lazy initializer": "useState(new Date()) → usa un inicializador lazy",
+    "utils outside a utils/ folder": "utils fuera de una carpeta utils/",
+    "validate without { abortEarly: false }": "validate sin { abortEarly: false }",
+    "values depend on utils": "values depende de utils",
+    "values/utils depend on a layer": "values/utils dependen de una capa",
+    "verb in model file name (models are nouns)": "verbo en el nombre del archivo del modelo (los modelos son sustantivos)",
+    "verb in model name (models are nouns)": "verbo en el nombre del modelo (los modelos son sustantivos)",
+    "view-model (<screen>.view-model.ts)": "view-model (<screen>.view-model.ts)",
+    "view-model file must be <screen>.view-model.ts": "el archivo del view-model debe ser <screen>.view-model.ts",
+    "view-model hook definition must be use<Screen>ScreenViewModel (React hook, use prefix)": "el hook del view-model debe llamarse use<Screen>ScreenViewModel (hook de React, prefijo use)"
+  },
+  "rules": {
+    "architecture/contexts-provider-conventions": {
+      "sourceHash": "1b267ed4f651",
+      "summary": "Reglas para `src/private/presentation/contexts/`.",
+      "title": "Contextos y Provider (inyección de dependencias)"
+    },
+    "architecture/contexts-state-conventions": {
+      "sourceHash": "c1efddc0d27e",
+      "summary": "Reglas para el **estado global** del repositorio (respaldado por contexto) en `src/private/presentation/contexts/state/`. No aplica al `UiState` de una pantalla: ese es estado de presentación que pertenece al view-model (→ `presentation-view-model-conventions`).",
+      "title": "Contratos del estado de contexto y propiedad del estado"
+    },
+    "architecture/conv-kebab-case-files": {
+      "sourceHash": "890535269dc7",
+      "summary": "Los nombres de archivo van en kebab-case; el export es PascalCase (componentes) o `useXxx` (hooks). Así se evitan errores de resolución de módulos en sistemas de archivos sensibles a mayúsculas. Excepción: los subcomponentes `.tsx` dentro de cualquier carpeta `components/` pueden ir en PascalCase.",
+      "title": "Nombres de archivo en kebab-case"
+    },
+    "architecture/conv-ts-file-suffixes": {
+      "sourceHash": "66f2e88dac20",
+      "summary": "Los sufijos semánticos comunican el contenido del archivo. Nada de un `types.ts` genérico que mezcle interfaces, enums y type aliases; separa los enums (JS en runtime) de los tipos.",
+      "title": "Sufijos de archivo TypeScript según el tipo de construcción"
+    },
+    "architecture/data-gateway-impl-conventions": {
+      "sourceHash": "cd18e2bf5031",
+      "summary": "Reglas para `src/private/data/gateway/*.gateway.impl.ts`.",
+      "title": "Implementación del gateway (flujo HTTP → mapper → dominio)"
+    },
+    "architecture/data-mapper-conventions": {
+      "sourceHash": "48ffe496db47",
+      "summary": "Reglas para `src/private/data/mapper/*.mapper.ts`.",
+      "title": "Mappers de datos (toDomainModel / toDataModel)"
+    },
+    "architecture/data-model-conventions": {
+      "sourceHash": "a0078464f6aa",
+      "summary": "Contrato estructural de `src/private/data/api/model/*.data-model.ts` (sufijo de archivo, nombres sustantivos, términos de transporte y orden → `naming-conventions`).",
+      "title": "Modelos de datos (forma de transporte)"
+    },
+    "architecture/domain-gateway-conventions": {
+      "sourceHash": "b7b7b937db2a",
+      "summary": "Reglas para `src/private/domain/gateway/*.gateway.ts`: el contrato que implementa la capa de datos.",
+      "title": "Interfaz del gateway de dominio"
+    },
+    "architecture/domain-model-conventions": {
+      "sourceHash": "dc7473f5ff77",
+      "summary": "Reglas para `src/private/domain/model/*.domain-model.ts`.",
+      "title": "Modelos de dominio puros"
+    },
+    "architecture/forms-conventions": {
+      "sourceHash": "136a5c191201",
+      "summary": "Define la **estructura y los límites de capa** de un formulario estático (mecánica de la API de RHF/Yup → code-quality `api-yup-schema`, `api-rhf-controller`, `api-rhf-yup-resolver`, `api-form-submit-viewmodel`, `state-form-touched`). Formularios construidos en runtime → `forms-dynamic-conventions`.",
+      "title": "Formularios (React Hook Form + Yup)"
+    },
+    "architecture/forms-dynamic-conventions": {
+      "sourceHash": "4f380638aa34",
+      "summary": "La contraparte dinámica de `forms-conventions`: los campos vienen de datos del gateway, así que el schema, la forma de los valores y los valores por defecto se construyen en runtime. Los cuatro artefactos y la separación por capas siguen aplicando (mecánica de la API → `api-dynamic-schema-builder`).",
+      "title": "Formularios dinámicos (React Hook Form + Yup construidos en runtime)"
+    },
+    "architecture/hooks-conventions": {
+      "sourceHash": "f2ae2233cacd",
+      "summary": "Crea un hook cuando necesites estado, efectos o lógica con ciclo de vida de React. La lógica pura y sin estado va en `utils/`. Única fuente de reglas para el nombre, la ubicación y la extensión de los hooks.",
+      "title": "Hooks (cuándo crearlos, nombre y ubicación)"
+    },
+    "architecture/host-contracts-conventions": {
+      "sourceHash": "5337207e9a42",
+      "summary": "Una librería de feature corre dentro de una app host (brownfield). Todo lo que necesita del host llega como un **contrato** (una interfaz del paquete compartido de contratos, o una que publica la librería) inyectado por las props públicas. La librería nunca conoce la implementación. Los nombres de contratos de abajo son ejemplos; la regla aplica al **tipo** de contrato, no a uno en específico.",
+      "title": "Contratos del host (frontera brownfield)"
+    },
+    "architecture/layer-boundaries-conventions": {
+      "sourceHash": "5aae412cdf94",
+      "summary": "Regla de dependencias de Clean Architecture: **las dependencias del código apuntan sólo hacia adentro**. El dominio es el centro y no conoce nada fuera de él; data y presentation son anillos externos que dependen del dominio, nunca entre sí. En ejecución los datos fluyen hacia afuera (`data → domain → presentation`) mediante **interfaces y mappers en cada frontera**, nunca importando una capa externa.",
+      "title": "Límites entre capas (regla de dependencias)"
+    },
+    "architecture/model-independence-conventions": {
+      "sourceHash": "5ae1d2c382ea",
+      "summary": "Cada modelo de cualquier capa (domain / data / ui / cualquier `*.model.ts`) debe ser un tipo independiente. No debe hacer `extends` de otro modelo ni mezclar campos de otro modelo con una intersección (`A & BModel`): eso los acopla y un cambio en uno altera al otro sin aviso. Declara cada campo explícitamente.",
+      "title": "Modelos independientes (sin extends entre modelos)"
+    },
+    "architecture/naming-conventions": {
+      "sourceHash": "1bd23045af7e",
+      "summary": "Los modelos usan sufijos de archivo y símbolo por capa y nombres **sustantivos** (el concepto, nunca la operación). Única fuente de reglas para sufijos de archivo de modelos, nombres sustantivos y términos de transporte; las reglas de cada capa sólo revisan contenido y contratos.",
+      "title": "Convenciones de nombres (archivos, símbolos y nombres limpios)"
+    },
+    "architecture/navigation-conventions": {
+      "sourceHash": "b31a15adfb32",
+      "summary": "Reglas para `src/private/presentation/navigation/`.",
+      "title": "Navegación (navigator y params tipados)"
+    },
+    "architecture/navigation-structure-conventions": {
+      "sourceHash": "8b21b0d00bcc",
+      "summary": "El stack de navegación del feature debe vivir en `src/private/presentation/navigation/` y mantenerse separado de los componentes de pantalla. La configuración de rutas pertenece a una frontera de navegación dedicada, no a carpetas de pantallas ni a archivos generales de presentación.",
+      "title": "Estructura de navegación"
+    },
+    "architecture/presentation-screen-conventions": {
+      "sourceHash": "c0d42d3af41d",
+      "summary": "Reglas para las pantallas en `src/private/presentation/screens/<screen>/`.",
+      "title": "Nombre y responsabilidad de la pantalla"
+    },
+    "architecture/presentation-ui-mapper-conventions": {
+      "sourceHash": "c124d0182ef6",
+      "summary": "Reglas para `src/private/presentation/screens/<screen>/mapper/*.mapper.ts`.",
+      "title": "Mappers de UI (toUiModel)"
+    },
+    "architecture/presentation-ui-model-conventions": {
+      "sourceHash": "8293f49237f4",
+      "summary": "Reglas para `src/private/presentation/screens/<screen>/model/*.ui-model.ts`.",
+      "title": "Modelos de UI (forma de la vista)"
+    },
+    "architecture/presentation-view-model-conventions": {
+      "sourceHash": "f74cb05513b0",
+      "summary": "Reglas para `src/private/presentation/screens/<screen>/<screen>.view-model.ts`.",
+      "title": "View-model con gateway ⇒ mapper de UI (regla central)"
+    },
+    "architecture/public-api-conventions": {
+      "sourceHash": "eb2d2b7781eb",
+      "summary": "`src/public/` es la única superficie pública y se reexporta desde `src/index.tsx`. Todo lo demás vive en `src/private/` y no se exporta.",
+      "title": "API pública (carpeta public)"
+    },
+    "architecture/schemas-conventions": {
+      "sourceHash": "3ba63825fbf6",
+      "summary": "Define la **estructura** de un schema estático: nombre de archivo, ubicación y su tipado con el modelo `FormFields` del formulario. (Mecánica de Yup → code-quality `api-yup-schema`; schemas construidos en runtime → `forms-dynamic-conventions`.)",
+      "title": "Schemas de validación (Yup)"
+    },
+    "architecture/screen-components-conventions": {
+      "sourceHash": "545b41f9e1d2",
+      "summary": "`components/` sólo existe dentro de `screens/`, nunca en la raíz de `private`.",
+      "title": "Componentes de pantalla (carpeta components)"
+    },
+    "architecture/screen-decomposition-conventions": {
+      "sourceHash": "81aa8076bc77",
+      "summary": "Una pantalla debe leerse como un índice. Esta regla sólo **mide**; la separación la hace el agente **Refactor Reviewer**, un archivo a la vez y con aprobación.",
+      "title": "Descomposición de pantallas y componentes (tamaño, subcomponentes, utils, hooks)"
+    },
+    "architecture/utils-conventions": {
+      "sourceHash": "e0063451377c",
+      "summary": "1. Archivo `*.utils.ts` (kebab-case) en una carpeta `utils/` junto a su feature. 2. Funciones puras, sólo exports con nombre (sin `export default`, sin estado ni React). 3. Cada `<name>.utils.ts` tiene un hermano `<name>.utils-params.ts` (con guion, no `.utils.params.ts`). Cada función con entrada recibe **un objeto** tipado con `export namespace <Name>UtilsParams { export interface <FnName> { … } }`. Crea el archivo de params si falta. 4. El nombre de la función es una acción (se permiten verbos: son operaciones).",
+      "title": "Utilidades (utils y utils-params)"
+    },
+    "architecture/values-conventions": {
+      "sourceHash": "fcc92a36d32a",
+      "summary": "Reglas para `src/private/values/` (`values_root` en el perfil sobrescribe la ruta).",
+      "title": "Values (colores, dimensiones, textos, regex, fechas)"
+    },
+    "code-quality/anim-gpu": {
+      "sourceHash": "af9862b836e2",
+      "summary": "Sólo `transform` (translate/scale/rotate) y `opacity` corren en el hilo de composición de la GPU con `useNativeDriver: true`. Animar `width`, `height`, `margin` o `top/left` obliga a recalcular el layout en cada frame y baja los fps.",
+      "title": "Animaciones en GPU: transform y opacity"
+    },
+    "code-quality/api-async-error-handling": {
+      "sourceHash": "da9f029a6576",
+      "summary": "Los errores de cualquier tipo (red, HTTP, parseo, timeouts) ya los maneja la librería de la capa de red, y el gateway siempre resuelve a `Result<T, ServiceError>`. Los view-models **no** deben usar `try/catch` ni `.catch()`: sólo ramifican sobre el resultado — éxito y fallo — y ambas ramas deben manejarse (apagar loading, UI de respaldo / navegación en caso de fallo).",
+      "title": "Flujos async en el view-model: ramifica sobre Result, sin try/catch"
+    },
+    "code-quality/api-community-module": {
+      "sourceHash": "b38e6e4f3e97",
+      "summary": "En módulos de hardware (biometría, cámara, GPS) verifica la disponibilidad antes de invocar la API principal y crea la instancia del módulo una sola vez a nivel de módulo.",
+      "title": "Módulos de la comunidad: verificar disponibilidad del hardware"
+    },
+    "code-quality/api-context-reducer": {
+      "sourceHash": "9b23de3e7103",
+      "summary": "Cuando varios sub-estados se actualizan juntos, centraliza las transiciones en un reducer puro con un tipo de acción de unión discriminada, y separa estado y dispatch en contextos distintos para que quien sólo usa dispatch no se vuelva a renderizar.",
+      "title": "Context API + useReducer para estado complejo"
+    },
+    "code-quality/api-dynamic-schema-builder": {
+      "sourceHash": "83c2c14838c1",
+      "summary": "Contraparte en runtime de `api-yup-schema`: cuando los campos vienen de datos, construye el schema con una **factory pura**, memoriza `schema` + `defaultValues` según los campos y llama a `reset()` cuando cambian. (Estructura/separación por capas → `forms-dynamic-conventions`.)",
+      "title": "Schema Yup dinámico: factory en runtime + useMemo + reset"
+    },
+    "code-quality/api-form-submit-viewmodel": {
+      "sourceHash": "b3dc50ae9991",
+      "summary": "Envuelve la acción de envío con `handleSubmit` para que sólo se dispare si el schema pasa, habilita el botón con `formState.isValid` (opcionalmente más banderas de dominio) y deja la llamada al gateway, la carga y el error en el view-model. (Estructura del formulario → architecture `forms-conventions`.)",
+      "title": "Envío del formulario: handleSubmit + isValid, efectos en el view-model"
+    },
+    "code-quality/api-native-permissions": {
+      "sourceHash": "d28ba63ee378",
+      "summary": "Los permisos tienen cuatro estados: `GRANTED`, `DENIED` (se puede mostrar el diálogo), `BLOCKED` (sólo desde Ajustes), `UNAVAILABLE`. `check()` consulta sin diálogo; llama a `request()` sólo en `DENIED`; en `BLOCKED` lleva al usuario a `openSettings()`. Elige la constante de plataforma con `Platform.OS`.",
+      "title": "Permisos en runtime: check → request → BLOCKED"
+    },
+    "code-quality/api-parallel-fetch": {
+      "sourceHash": "15997785d5fe",
+      "summary": "Las peticiones independientes deben arrancar al mismo tiempo con `Promise.all` en lugar de esperarse una por una. Si hay dependencias parciales, agrúpalas por lotes.",
+      "title": "Peticiones en paralelo con Promise.all"
+    },
+    "code-quality/api-rhf-controller": {
+      "sourceHash": "5d5f81fc99c9",
+      "summary": "`register()` sólo funciona en el DOM. Conecta los inputs nativos con `Controller`, enlazando `field.onChange → onChangeText`, `field.onBlur` y `field.value`. Con un resolver de Yup, quita las `rules` de cada `Controller` (ver `api-rhf-yup-resolver`).",
+      "title": "React Hook Form: Controller para TextInput nativo"
+    },
+    "code-quality/api-rhf-yup-resolver": {
+      "sourceHash": "de457a560d05",
+      "summary": "`yupResolver(schema)` delega toda la validación a Yup; con él activo, las `rules` de cada `Controller` se ignoran, así que no las mezcles. `isValid` controla el botón de envío.",
+      "title": "React Hook Form + Yup: yupResolver como única fuente de verdad"
+    },
+    "code-quality/api-typed-fetch": {
+      "sourceHash": "3d9a025fb383",
+      "summary": "Modela carga / error / éxito con una unión discriminada para que TypeScript garantice un acceso seguro, y renderiza una UI para cada estado. (Dónde vive la petición → architecture `data-gateway-impl-conventions`; cancelación → `state-useeffect-cleanup`.)",
+      "title": "Consumo de API tipado con estados"
+    },
+    "code-quality/api-usefieldarray": {
+      "sourceHash": "96a0756ff89c",
+      "summary": "Los grupos de campos repetibles deben usar `useFieldArray` (no un `useState` paralelo) para que los valores lleguen a `handleSubmit`. Usa `key={field.id}`, nunca el índice. (Campos descritos en runtime → `api-dynamic-schema-builder`.)",
+      "title": "useFieldArray: arreglos dinámicos en formularios RHF"
+    },
+    "code-quality/api-yup-schema": {
+      "sourceHash": "fda1a8ba0e4c",
+      "summary": "Declara el schema a nivel de módulo (no dentro del componente), deriva el tipo con `yup.InferType` y valida con `abortEarly: false` para juntar todos los errores. (Nombre/ubicación del archivo y `createYupSchema<FormFields>` tipado → architecture `schemas-conventions`; schemas construidos en runtime → `api-dynamic-schema-builder`.)",
+      "title": "Yup: schemas de validación con InferType"
+    },
+    "code-quality/components-children-composition": {
+      "sourceHash": "c5ce65509bb5",
+      "summary": "Un componente contenedor debe aceptar `children: ReactNode` y envolverlos con estilos/comportamiento compartidos, en lugar de fijar su contenido con props específicas.",
+      "title": "Composición con children"
+    },
+    "code-quality/components-conditional-rendering": {
+      "sourceHash": "a625ce9cf94f",
+      "summary": "Si el operando izquierdo de `&&` es falsy pero renderizable (`0` o `\"\"`), se pinta como texto fuera de `<Text>` y la app truena. Conviértelo a booleano (`Boolean(...)`, `> 0`). Usa `&&` sólo cuando no hay rama else; usa un ternario cuando ambas ramas devuelven algo.",
+      "title": "Renderizado condicional seguro"
+    },
+    "code-quality/components-functional-pressable": {
+      "sourceHash": "18049a11064d",
+      "summary": "Usa componentes funcionales y `Pressable` (no componentes de clase ni `TouchableOpacity`). `Pressable` expone el estado `pressed` mediante una función de estilo para dar feedback; agrega `accessibilityRole`, `accessibilityState` y `hitSlop`.",
+      "title": "Componente funcional y Pressable"
+    },
+    "code-quality/components-handler-reference": {
+      "sourceHash": "8a1463e78a35",
+      "summary": "Las props de callback (`onPress`, `onChange`, `onSubmit`, …) reciben un **handler con nombre por referencia**, no una arrow inline declarada en el JSX (crea una identidad nueva en cada render y anula `memo`/`useCallback`). Nombra los handlers por intención (`handleSubmit`, `handleNavigateToDetail`). Una arrow mínima sólo para pasar un argumento (`() => handleSelect(id)`) es aceptable si no hay una API más limpia.",
+      "title": "Handlers con nombre pasados por referencia (sin arrows inline en JSX)"
+    },
+    "code-quality/components-image": {
+      "sourceHash": "4a099e1ce9ef",
+      "summary": "Las imágenes remotas necesitan `width`/`height` explícitos, `resizeMode=\"cover\"` para conservar la proporción y un `accessibilityLabel`. Los estilos que dependen de props usan `useMemo`, no `StyleSheet.create` (sólo estáticos). Prefiere `ImageSourcePropType` sobre `uri: string`.",
+      "title": "Image: dimensiones, resizeMode y accesibilidad"
+    },
+    "code-quality/components-modal": {
+      "sourceHash": "507ef0949faa",
+      "summary": "`onRequestClose` es obligatorio (botón Atrás de Android). Usa `react-native-safe-area-context` (`useSafeAreaInsets`), no el `SafeAreaView` obsoleto de `react-native`. Controla la visibilidad con `visible={isOpen}` en lugar de desmontarlo condicionalmente, para que se reproduzca la animación nativa de salida.",
+      "title": "Modal: visibilidad, onRequestClose y SafeArea"
+    },
+    "code-quality/components-textinput": {
+      "sourceHash": "0f7f365ad4f1",
+      "summary": "Usa siempre `TextInput` controlado (`value` + `onChangeText`). Define `keyboardType` y `secureTextEntry` cuando aplique; toma los colores del tema, nunca hardcodeados.",
+      "title": "TextInput controlado con TypeScript"
+    },
+    "code-quality/conv-design-tokens": {
+      "sourceHash": "80b7a66fd456",
+      "summary": "Única fuente de reglas para colores hardcodeados y valores de estilo mágicos. (La carpeta `values/` y los textos → architecture `values-conventions`.)",
+      "title": "Design tokens (sin colores hardcodeados)"
+    },
+    "code-quality/conv-dev-logging": {
+      "sourceHash": "3611e7fcd157",
+      "summary": "Ningún `console.*` (`log`, `debug`, `info`, `warn`, `error`) debe subirse: elimínalos antes de hacer push. Nunca registres contraseñas, tokens, NIPs ni números de cuenta. Envía los errores de producción a un servicio de crashes sin datos personales.",
+      "title": "No subir console.log al repositorio"
+    },
+    "code-quality/conv-native-manifest": {
+      "sourceHash": "9a608845e0c7",
+      "summary": "Las descripciones de uso en iOS deben ser específicas y con contexto; los permisos de Android deben corresponder a la API objetivo (p. ej. `READ_MEDIA_IMAGES` en API 33+ en lugar de `READ_EXTERNAL_STORAGE`, que sólo se conserva con `maxSdkVersion=\"32\"`).",
+      "title": "Permisos en manifiestos nativos (plist de iOS + manifest de Android)"
+    },
+    "code-quality/conv-pnpm": {
+      "sourceHash": "7f2891b31f65",
+      "summary": "Usa pnpm con un `.npmrc` enfocado en seguridad: cuarentena por antigüedad de versión para paquetes nuevos y bloqueo de formatos exóticos de subdependencias usados en ataques a la cadena de suministro. Declara `engines`/`packageManager`.",
+      "title": "pnpm como gestor de paquetes con cuarentena y bloqueo de dependencias exóticas"
+    },
+    "code-quality/conv-theme-provider": {
+      "sourceHash": "44f63507fd31",
+      "summary": "Separa tokens y dispatch en contextos distintos (quien consume tokens no se re-renderiza cuando cambia el dispatch). Guarda el **nombre** del tema, no los colores, y resuelve el esquema con fallback a `useColorScheme()`; memoriza los tokens.",
+      "title": "ThemeProvider con contextos separados y fallback a useColorScheme"
+    },
+    "code-quality/date-api-choice": {
+      "sourceHash": "1d31dc26c68a",
+      "summary": "Evalúa cada hallazgo; no es una reescritura a ciegas.",
+      "title": "Date para instantes y cálculos, Intl.DateTimeFormat para texto que lee el usuario"
+    },
+    "code-quality/date-arithmetic-comparison": {
+      "sourceHash": "f52d171078ee",
+      "summary": "Un día no siempre son 86 400 000 ms (horario de verano), así que los trucos con milisegundos son incorrectos.",
+      "title": "Cálculos y comparaciones de calendario sin trucos con milisegundos"
+    },
+    "code-quality/date-formatter-reuse": {
+      "sourceHash": "17cdc20f2006",
+      "summary": "Construir un `Intl.DateTimeFormat` es costoso; `format()` es barato. `toLocaleDateString(locale, options)` construye un formateador en cada llamada.",
+      "title": "Crea cada formateador de fechas una sola vez"
+    },
+    "code-quality/date-library": {
+      "sourceHash": "c849611550bd",
+      "summary": "Decide por uso: `Intl` / conservar la librería / migrar.",
+      "title": "Como máximo una librería de fechas, y antes Intl que una librería"
+    },
+    "code-quality/date-locale-timezone": {
+      "sourceHash": "d8c0edf56a94",
+      "summary": "1. Todo formateador recibe `dates.locale` (nada del default del dispositivo ni literales dispersos). 2. La zona horaria es una decisión (`date_time_zone`): `device` o una zona IANA pasada como `timeZone: dates.timeZone` para horarios de negocio. 3. `toISOString()` es UTC: `.slice(0,10)` como \"hoy\" devuelve el día siguiente en offsets negativos. Construye la fecha local para la API con partes locales en un solo helper de la capa de datos (`toApiDate`). 4. Nada de aritmética manual con `getTimezoneOffset()` (se rompe con el horario de verano): usa `timeZone`.",
+      "title": "Locale y zona horaria explícitos; nunca toISOString() como fecha de calendario"
+    },
+    "code-quality/date-parsing": {
+      "sourceHash": "935f9eb2cd7a",
+      "summary": "`new Date(string)` no es confiable: un ISO sólo con fecha (`'2026-10-04'`) se interpreta como medianoche UTC (muestra el día anterior en offsets negativos); los formatos no ISO dependen del motor y dan `Invalid Date` en Hermes. `new Date(y, month, d)` recibe el mes desde 0.",
+      "title": "Parsea las fechas de la API una vez, de forma explícita, en el borde de datos"
+    },
+    "code-quality/date-relative-time": {
+      "sourceHash": "0fde5530999c",
+      "summary": "Prefiere `Intl.RelativeTimeFormat` con `numeric: 'auto'` sobre \"ayer\"/\"hace N días\" armados a mano. Hermes no lo incluye, así que evalúa primero.",
+      "title": "Tiempo relativo (\"hace 3 días\") con Intl.RelativeTimeFormat cuando esté disponible"
+    },
+    "code-quality/date-render-purity": {
+      "sourceHash": "6c3449c6549d",
+      "summary": "`new Date()` / `Date.now()` en el cuerpo de un componente o en JSX da un valor nuevo en cada render (parpadeos, re-renders, no se puede probar).",
+      "title": "Lee \"ahora\" fuera del render"
+    },
+    "code-quality/lists-flatlist-optimized": {
+      "sourceHash": "49f8f7bea56b",
+      "summary": "`ScrollView` monta todos los hijos a la vez; `FlatList` virtualiza y sólo monta la ventana visible. Para un scroll fluido: memoriza el item, provee `getItemLayout` cuando la altura es fija, ajusta `windowSize` (el default 21 es excesivo en móvil) e `initialNumToRender`.",
+      "title": "FlatList optimizada y listas virtualizadas"
+    },
+    "code-quality/lists-sectionlist": {
+      "sourceHash": "30861053ec14",
+      "summary": "Usa `SectionList` (virtualizada) para listas agrupadas. La forma de los datos es `{ title: string; data: T[] }[]`; `stickySectionHeadersEnabled` fija los encabezados de forma nativa. Memoriza el item y el encabezado.",
+      "title": "SectionList con tipos y encabezados"
+    },
+    "code-quality/lists-stable-keys": {
+      "sourceHash": "778995f9eed0",
+      "summary": "Las keys deben identificar un elemento de forma estable entre renders. Las keys basadas en el índice rompen la reconciliación cuando cambian el orden, las inserciones o los filtros: React vuelve a montar las celdas y pierde su estado local.",
+      "title": "Keys estables en listas y map"
+    },
+    "code-quality/nav-stack-navigator": {
+      "sourceHash": "4a87057ccdc2",
+      "summary": "Usa `@react-navigation/native-stack` (transiciones en el hilo nativo) con el `ParamList` del feature como genérico del navigator. Las pantallas leen la navegación y los params con **hooks tipados**, nunca con las props `route`/`navigation` de la pantalla ni como props sueltas del componente. Envuelve cada `navigate()` en un handler con nombre `handleNavigateTo*` pasado por referencia.",
+      "title": "Native Stack Navigator con TypeScript"
+    },
+    "code-quality/perf-hoist-static-jsx": {
+      "sourceHash": "f13a312aa935",
+      "summary": "El JSX que no depende de props ni de estado debe ser una constante a nivel de módulo para que su referencia sea estable. Es crítico en `ItemSeparatorComponent` / `ListEmptyComponent`, que hacen que `FlatList` se reprocese con cada referencia nueva.",
+      "title": "Saca el JSX estático fuera del componente"
+    },
+    "code-quality/perf-no-inline-components": {
+      "sourceHash": "fec3e916e226",
+      "summary": "Un componente definido dentro de otro es un tipo nuevo en cada render del padre, así que React lo desmonta y lo vuelve a montar (pierde estado, se re-ejecutan efectos). Extrae los subcomponentes a nivel de módulo (o a su propio archivo) y pásales props explícitas.",
+      "title": "No definas componentes dentro de componentes"
+    },
+    "code-quality/perf-react-memo": {
+      "sourceHash": "b8ee550e0d36",
+      "summary": "Envuelve en `memo` a un hijo que se re-renderiza seguido (o dentro de una lista) para que se omita cuando sus props son iguales en comparación superficial. Es más efectivo con props de función/objeto estabilizadas. (Estabilizar esas props → `state-usecallback-usememo`.)",
+      "title": "React.memo para evitar re-renders"
+    },
+    "code-quality/state-context-api": {
+      "sourceHash": "1ad4dec0e4df",
+      "summary": "Define la *mecánica* del contexto: `createContext<T | undefined>(undefined)`, un hook guarda que lanza error fuera del Provider y un valor con `useMemo`. (Nombres de archivo, carpeta de accesores e inyección del gateway → architecture `contexts-provider-conventions`.)",
+      "title": "Context API tipado con createContext"
+    },
+    "code-quality/state-context-reactivity": {
+      "sourceHash": "e8a55a94e73e",
+      "summary": "El valor que cruza el límite de un contexto debe ser estado de React (`useState` / `useReducer`). Una instancia mutable de clase u objeto guardada en el valor del contexto nunca dispara re-renders. (Propiedad del estado → architecture `contexts-state-conventions`.)",
+      "title": "Estado reactivo del contexto en el Provider"
+    },
+    "code-quality/state-custom-hook": {
+      "sourceHash": "73b8c100a34e",
+      "summary": "Extrae la lógica con estado duplicada entre componentes a un solo hook tipado y reutilizable. (Descomponer una pantalla grande → architecture `screen-decomposition-conventions`; nombre/carpeta del hook → `hooks-conventions`.)",
+      "title": "Hook personalizado: useApi<T>"
+    },
+    "code-quality/state-derived-state": {
+      "sourceHash": "7c60e7e3a2d3",
+      "summary": "Si un valor se puede calcular a partir de props/estado existentes, calcúlalo durante el render (usa `useMemo` sólo para trabajo costoso) en lugar de guardarlo en estado y sincronizarlo con `useEffect`.",
+      "title": "Estado derivado: calcúlalo durante el render"
+    },
+    "code-quality/state-focus-effect": {
+      "sourceHash": "be48f4398d54",
+      "summary": "Las pantallas del stack siguen montadas, así que `useEffect` no se vuelve a ejecutar al regresar. Usa la API de foco adecuada.",
+      "title": "Efectos de foco: useFocusEffect con useCallback, useIsFocused sólo para renderizar"
+    },
+    "code-quality/state-form-touched": {
+      "sourceHash": "b3dee7d9f48a",
+      "summary": "Lleva `values`, `errors` y `touched`; valida en `onBlur` y muestra el error sólo cuando su campo ya fue tocado. Deja `validate` a nivel de módulo. Con React Hook Form, usa `formState.touchedFields` en lugar de implementar `touched` a mano.",
+      "title": "Formularios controlados: patrón touched + onBlur"
+    },
+    "code-quality/state-hook-dependencies": {
+      "sourceHash": "2fbd76de229e",
+      "summary": "`useEffect`, `useFocusEffect` y `useCallback` deben declarar toda variable externa que usen. Mantén activa `react-hooks/exhaustive-deps`; estabiliza las funciones con `useCallback` en lugar de omitirlas.",
+      "title": "Dependencias completas en los hooks"
+    },
+    "code-quality/state-rules-of-hooks": {
+      "sourceHash": "85f5523ef727",
+      "summary": "React identifica los hooks por el orden de llamada. Llama a los hooks sólo en el nivel superior: nunca dentro de condiciones, ciclos, funciones anidadas ni después de un `return` temprano. Mueve la condición dentro del hook (argumento / bandera `enabled`). Mantén `react-hooks/rules-of-hooks` en `error`. (Nombres de hooks → architecture `hooks-conventions`.)",
+      "title": "Reglas de los hooks: sin llamadas condicionales ni en ciclos"
+    },
+    "code-quality/state-usecallback-usememo": {
+      "sourceHash": "22270438f920",
+      "summary": "`useCallback` estabiliza una función que se pasa a un hijo con `React.memo`; `useMemo` memoriza cálculos costosos. Sin `memo` en el hijo, `useCallback` sólo agrega costo. (Si un hijo debe ser `memo` → `perf-react-memo`.)",
+      "title": "useCallback y useMemo"
+    },
+    "code-quality/state-useeffect-cleanup": {
+      "sourceHash": "bbc6641c1919",
+      "summary": "Todo efecto (`useEffect`, `useLayoutEffect`, el callback de `useFocusEffect`) debe devolver una limpieza para timers, listeners, suscripciones, peticiones y animaciones, y nunca omitir el arreglo de dependencias. El trabajo async debe poder cancelarse (un `AbortController` o una bandera `cancelled` que se cambia en la limpieza) para que un `setState` después de un `await` no corra sobre un componente desmontado. (Dependencias → `state-hook-dependencies`; APIs de foco → `state-focus-effect`.)",
+      "title": "Efectos con dependencias y limpieza (useEffect, useLayoutEffect, useFocusEffect)"
+    },
+    "code-quality/state-useref-typed": {
+      "sourceHash": "447cf1cd7232",
+      "summary": "Usa `useRef` tipado para refs de componentes nativos (`.focus()`) y para valores mutables que deben persistir sin re-renderizar (timers, ids). ¿El cambio debe actualizar la UI? → `useState`; si no → `useRef`. También marca valores de `useState` que nunca se leen en JSX ni en dependencias (muévelos a un ref o elimínalos).",
+      "title": "useRef tipado: componentes y valores persistentes"
+    },
+    "code-quality/state-usestate-typed": {
+      "sourceHash": "7479a51c3ba3",
+      "summary": "Da a `useState<T>` un genérico explícito cuando el tipo no se puede inferir (o es más amplio que el valor inicial), y usa el setter funcional cuando el siguiente valor depende del anterior.",
+      "title": "useState tipado y setter funcional"
+    },
+    "code-quality/styles-gap-spacing": {
+      "sourceHash": "14f338fdc071",
+      "summary": "Usa `gap` en el contenedor para un espaciado uniforme entre hijos en lugar de márgenes por hijo (evita el problema del margen del último elemento).",
+      "title": "gap en lugar de margin para el espaciado"
+    },
+    "code-quality/styles-platform-specifics": {
+      "sourceHash": "6ee8b76defc2",
+      "summary": "Centraliza las variaciones de estilo por plataforma con `Platform.select` dentro de `StyleSheet.create` en lugar de armar objetos de estilo con lógica de plataforma en el cuerpo del componente.",
+      "title": "Platform.OS y Platform.select"
+    },
+    "code-quality/styles-responsive-flexbox": {
+      "sourceHash": "9d52aaff638a",
+      "summary": "Prefiere `flex: 1` y porcentajes sobre anchos fijos en píxeles; usa `useWindowDimensions` (se actualiza al rotar) para los breakpoints.",
+      "title": "Flexbox responsivo con useWindowDimensions"
+    },
+    "code-quality/styles-single-style-no-array": {
+      "sourceHash": "be8499a49521",
+      "summary": "La forma de arreglo en una prop de estilo sirve para **componer** varios estilos. Envolver un solo estilo en un arreglo crea un arreglo nuevo en cada render. Aplica a toda prop de estilo (`style`, `contentContainerStyle`, `textStyle`, …).",
+      "title": "Un solo estilo se pasa directo, no dentro de un arreglo"
+    },
+    "code-quality/styles-stylesheet-create": {
+      "sourceHash": "48295150cc39",
+      "summary": "Define los estilos estáticos con `StyleSheet.create` (se crean una vez y se validan estáticamente); calcula los estilos que dependen de props/estado con `useMemo` o un hook de tema. Nunca pases objetos literales inline en el JSX. (Ubicación de los estilos → architecture `screen-components-conventions`; colores hardcodeados → `conv-design-tokens`.)",
+      "title": "StyleSheet.create vs estilos inline"
+    },
+    "code-quality/styles-type-assertions": {
+      "sourceHash": "30b68e008f3e",
+      "summary": "Valida las entradas de estilo con `satisfies ViewStyle | TextStyle | ImageStyle` (TS 4.9+) en lugar de `as`, que se salta la verificación y puede ocultar propiedades mal ubicadas.",
+      "title": "Tipa las entradas de StyleSheet con satisfies ViewStyle / TextStyle / ImageStyle"
+    },
+    "code-quality/ts-alphabetical-properties": {
+      "sourceHash": "c3cb0aee0aa6",
+      "summary": "Declara los miembros de toda `interface` y `type` de objeto en orden alfabético (A→Z, sin distinguir mayúsculas), en cada nivel de anidación: props, `XUtilsParams`, modelos, `UiState`, contratos de contexto. Los miembros opcionales, `readonly` y métodos se ordenan por nombre; las firmas de índice van al final. La desestructuración sigue el mismo orden (`ts-destructured-props`).",
+      "title": "Propiedades de interfaces y tipos en orden alfabético"
+    },
+    "code-quality/ts-destructured-props": {
+      "sourceHash": "366f42b5fc38",
+      "summary": "Desestructura el objeto de entrada tipado en la firma, listando cada propiedad usada en el orden alfabético de la interfaz y sin operador rest (`...rest`). Así queda documentado lo que consume la función y se evita reenviar props sin revisar. Desestructura sólo lo que se usa; pon los valores por defecto inline.",
+      "title": "Desestructura props y params en la firma, sin operador rest"
+    },
+    "code-quality/ts-generics-utility-types": {
+      "sourceHash": "3b4f3285f211",
+      "summary": "Deriva tipos nuevos de una interfaz base con `Pick`, `Omit`, `Partial` y `Record` en lugar de duplicar definiciones. `Record<Union, V>` obliga a la exhaustividad.",
+      "title": "Genéricos y utility types"
+    },
+    "code-quality/ts-react-fc": {
+      "sourceHash": "9cfc14e45527",
+      "summary": "Declara los componentes como funciones simples tipadas con `Readonly<Props>` en lugar de `React.FC`: los genéricos funcionan de forma natural, las props quedan protegidas contra mutación y no hay una capa extra de tipado.",
+      "title": "React.FC: por qué evitarlo"
+    },
+    "code-quality/ts-typed-props": {
+      "sourceHash": "45b28b74b971",
+      "summary": "Tipa las props con una `interface` y desestructura con `Readonly<Props>`. `any` elimina la verificación de tipos y deja los bugs para runtime.",
+      "title": "Props tipadas con interface"
+    }
+  },
+  "skills": {
+    "architecture": {
+      "label": "Arquitectura",
+      "subtitle": "orden de adentro hacia afuera"
+    },
+    "code-quality": {
+      "label": "Calidad de código",
+      "subtitle": "React / React Native"
+    }
+  }
+}

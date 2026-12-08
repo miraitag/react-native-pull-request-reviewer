@@ -1,2 +1,3 @@
-rule nav-stack-navigator (HIGH) — 1 candidate hits
-src/private/presentation/screens/recovery/recovery.view-model.ts:9  [untyped navigation] const navigation = useNavigation();
+rule nav-stack-navigator (HIGH) — 2 candidate hits
+src/private/presentation/screens/recovery/recovery.view-model.ts:9  [untyped navigation (use useNavigation<NavigationProp<…>>)] const navigation = useNavigation();
+src/private/presentation/screens/recovery/recovery.screen.tsx:12  [screen-props navigation (read params via useRoute, navigation via useNavigation)] export const RecoveryScreen = ({ deviceId, session }: RecoveryScreenProps) => {
